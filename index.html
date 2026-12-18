@@ -259,7 +259,14 @@
     <div class="footer">MADE WITH A LITTLE COURAGE & A LOT OF HEART</div>
   </main>
 
+  
+<audio id="bgMusic" loop preload="auto">
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+  
   <script>
+  
     const yesBtn = document.getElementById('yesBtn');
     const noBtn = document.getElementById('noBtn');
     const zone = document.getElementById('buttonZone');
@@ -268,6 +275,23 @@
     const tinyNote = document.getElementById('tinyNote');
     let noCount = 0;
     let accepted = false;
+
+    const bgMusic = document.getElementById('bgMusic');
+
+// Start music after the first interaction
+function startMusic() {
+  if (!accepted && bgMusic.paused) {
+    bgMusic.play().catch(() => {});
+  }
+}
+
+document.addEventListener('click', startMusic, { once: true });
+
+// Stop music when Yes is clicked
+yesBtn.addEventListener('click', () => {
+  bgMusic.pause();
+  bgMusic.currentTime = 0;
+});
 
     function moveNo() {
       if (accepted) return;
