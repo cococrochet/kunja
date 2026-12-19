@@ -263,7 +263,9 @@
 <audio id="bgMusic" loop preload="auto">
   <source src="romantic.mp3" type="audio/mpeg">
 </audio>
-
+<audio id="yesSound" preload="auto">
+  <source src="yes.mp3" type="audio/mpeg">
+</audio>
   
   <script>
   
@@ -291,6 +293,9 @@ document.addEventListener('click', startMusic, { once: true });
 yesBtn.addEventListener('click', () => {
   bgMusic.pause();
   bgMusic.currentTime = 0;
+const yesSound = document.getElementById('yesSound');
+yesSound.currentTime = 0;
+yesSound.play().catch(() => {});
 });
 
     function moveNo() {
